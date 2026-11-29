@@ -26,6 +26,18 @@
   --color-uw-purple-faint: oklch(0.917 0.029 306);
   --color-uw-gold: oklch(0.567 0.060 89);
 
+
+  /* Timeline band (dark) */
+  --color-tl-heading: oklch(0.97 0.01 250);
+  --color-tl-title: oklch(0.96 0.01 250);
+  --color-tl-body: oklch(0.82 0.02 250);
+  --color-tl-date: oklch(0.82 0.10 235);
+  --color-tl-year: oklch(0.80 0.12 235);
+  --color-tl-track: oklch(0.65 0.12 245 / 0.28);
+  --color-tl-glow: oklch(0.72 0.17 240);
+  --color-tl-core: oklch(0.93 0.07 225);
+  --color-tl-leader: oklch(0.78 0.10 235 / 0.7);
+
   /* Tracking */
   --tracking-architectural: 0.08em;
 
@@ -267,3 +279,38 @@
   }
 }
 
+
+/* ---------- Timeline band ---------- */
+.timeline-band {
+  background-color: oklch(0.2 0.04 258);
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+.tl-card {
+  background: oklch(0.24 0.04 258 / 0.78);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.tl-image {
+  box-shadow:
+    0 0 0 1px oklch(0.78 0.09 85 / 0.55),
+    0 0 28px -6px oklch(0.78 0.09 85 / 0.35);
+  background: oklch(0.97 0 0);
+}
+
+.tl-node {
+  background: oklch(0.3 0.06 250);
+  border: 2px solid oklch(0.7 0.14 240);
+}
+
+.tl-node-lit {
+  background: oklch(0.93 0.07 225);
+  box-shadow:
+    0 0 0 4px oklch(0.72 0.17 240 / 0.25),
+    0 0 18px oklch(0.72 0.17 240 / 0.6);
+}

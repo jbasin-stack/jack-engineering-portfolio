@@ -55,7 +55,7 @@ export function Contact() {
                   href={link.href}
                   {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   {...('download' in link && link.download ? { download: true } : {})}
-                  className="inline-flex items-center gap-2 text-silicon-400 transition-colors duration-300 hover:text-accent"
+                  className="inline-flex items-center gap-2 text-silicon-600 transition-colors duration-300 hover:text-accent"
                 >
                   <Icon size={18} strokeWidth={1.5} />
                   {link.label}

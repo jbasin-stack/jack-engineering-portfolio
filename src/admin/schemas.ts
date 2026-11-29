@@ -57,6 +57,7 @@ export const timelineMilestoneSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
   image: z.string().optional(),
+  imageAlt: z.string().optional(),
 });
 
 export const courseSchema = z.object({

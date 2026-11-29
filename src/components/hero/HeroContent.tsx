@@ -42,7 +42,7 @@ export function HeroContent() {
 
       {/* Tier 2: Subtitle -- medium */}
       <motion.p
-        className="mt-4 text-[clamp(1rem,2vw,1.5rem)] text-silicon-600"
+        className="mt-4 text-[clamp(1rem,2vw,1.5rem)] text-silicon-800"
         variants={childVariants}
       >
         {heroData.subtitle}
@@ -50,7 +50,7 @@ export function HeroContent() {
 
       {/* Tier 3: Narrative -- smaller, lighter weight */}
       <motion.p
-        className="mt-3 text-[clamp(0.875rem,1.5vw,1.125rem)] font-light text-silicon-400"
+        className="mt-3 text-[clamp(0.875rem,1.5vw,1.125rem)] text-silicon-800"
         variants={childVariants}
       >
         {heroData.narrative}
@@ -69,7 +69,8 @@ export function HeroContent() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-silicon-400 transition-colors duration-300 hover:text-ink"
+              aria-label={link.platform}
+              className="text-silicon-800 transition-colors duration-300 hover:text-accent"
             >
               <Icon size={20} strokeWidth={1.5} />
             </a>

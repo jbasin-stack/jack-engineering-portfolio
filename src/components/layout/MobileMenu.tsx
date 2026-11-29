@@ -60,7 +60,7 @@ export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
                   // Parent with sub-items: non-interactive heading + indented children
                   const parentBlock = (
                     <div key={item.href}>
-                      <span className="text-sm font-medium uppercase tracking-architectural text-silicon-400">
+                      <span className="text-sm font-medium uppercase tracking-architectural text-silicon-600">
                         {item.label}
                       </span>
                       <div className="ml-4 mt-2 flex flex-col gap-3">

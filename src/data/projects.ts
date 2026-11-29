@@ -2,6 +2,26 @@ import type { Project } from '../types/data';
 
 export const projects: Project[] = [
   {
+    id: 'bandgap-reference',
+    title: 'Curvature-Compensated Bandgap Reference',
+    brief:
+      'A TSMC 180 nm bandgap that holds 0.94 ppm/K from −40 to 120 °C after layout, at 41 µW.',
+    summary:
+      'UW EE 473/538 project. A plain bandgap cancels only the slope of V_EB, so the leftover T·lnT curvature bowed the uncompensated prototype by 1.31 mV across −40 to 120 °C. Following Leung, Mok and Leung (JSSC 2003), the design adds one small P+ diffusion resistor (rpplus) whose positive TC, set against the negative-TC poly resistors, adds a T² term that cancels the quadratic part of that bow without an extra branch or current. A gpdk180 comparison of four topologies picked a 24:1 PNP ratio, which kept the curvature result while cutting noise 17% and op-amp error gain 35%. The TSMC layout surrounds the single Q2 with the 24 Q1 units in a 5×5 common-centroid grid, interleaves the resistor units with dummies, and splits the mirror as M01 M02 M02 M01. Extraction added wire resistance in the resistor string and pushed drift from 0.146 to 1.42 mV; lengthening a dedicated trim unit (R2T) from 3.96 to 4.40 µm brought it back to 0.187 mV. Final post-layout numbers: 1.238 V output, 0.94 ppm/K, 41.35 µW, 98 µVrms noise, start-up in 4.3 µs, and a 196.9 dB figure of merit. The op-amp is an ideal model (gain 10⁴), and BJT and resistor corners were not available in the kit, so a real op-amp and Monte Carlo are the next steps.',
+    thumbnail: '/projects/bandgap-reference.webp',
+    images: ['/projects/bandgap-reference-vref.webp'],
+    domain: 'Analog',
+    techStack: [
+      'Cadence Virtuoso',
+      'Spectre',
+      'Calibre DRC/LVS/PEX',
+      'TSMC 180 nm',
+      'Common-centroid layout',
+    ],
+    links: [],
+    featured: true,
+  },
+  {
     id: 'anc-interference-cancellation',
     title: 'Real-Time Adaptive Audio Interference Cancellation',
     brief:

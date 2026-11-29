@@ -38,6 +38,7 @@ export interface TimelineMilestone {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
 }
 
 export interface ContactData {
