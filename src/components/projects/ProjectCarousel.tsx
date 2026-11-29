@@ -97,7 +97,7 @@ export function ProjectCarousel() {
             <ChevronLeft size={20} />
           </button>
 
-          {/* Embla viewport -- no data-lenis-prevent; Embla uses pointer events, Lenis uses wheel events */}
+          {/* Embla viewport */}
           <div ref={emblaRef} className="overflow-hidden" style={{ overscrollBehaviorX: 'contain' }}>
             <div
               className="flex gap-4"

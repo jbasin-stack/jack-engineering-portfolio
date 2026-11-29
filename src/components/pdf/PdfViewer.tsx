@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
-import { useLenis } from 'lenis/react';
+import { useScrollLock } from '../../hooks/useScrollLock';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import {
   Dialog,
@@ -40,19 +40,7 @@ export function PdfViewer({ file, title, open, onOpenChange }: PdfViewerProps) {
   const [error, setError] = useState(false);
 
   const isMobile = useIsMobile();
-  const lenis = useLenis();
-
-  // Lock Lenis scroll when viewer is open (same pattern as MobileMenu)
-  useEffect(() => {
-    if (open) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
-    }
-    return () => {
-      lenis?.start();
-    };
-  }, [open, lenis]);
+  useScrollLock(open);
 
   // Reset state when file changes or viewer opens
   useEffect(() => {
@@ -138,7 +126,7 @@ export function PdfViewer({ file, title, open, onOpenChange }: PdfViewerProps) {
 
   // PDF display area (shared between Dialog and Drawer)
   const pdfContent = (
-    <div className="flex-1 overflow-auto" data-lenis-prevent>
+    <div className="flex-1 overflow-auto">
       <div className="flex justify-center p-4">
         {loading && !error && (
           <p className="py-12 text-center text-muted-foreground">Loading...</p>

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState, useCallback, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
-import { SmoothScroll } from './components/layout/SmoothScroll';
 import { Hero } from './components/hero/Hero';
 import { Navigation } from './components/layout/Navigation';
 import { WhoAmI } from './components/sections/WhoAmI';
@@ -64,7 +63,6 @@ function App() {
           <AdminShell onClose={closeAdmin} />
         </Suspense>
       )}
-      <SmoothScroll>
         <Navigation />
         <main>
           <Hero />
@@ -79,7 +77,6 @@ function App() {
           <Contact />
           <Footer />
         </footer>
-      </SmoothScroll>
     </MotionConfig>
   );
 }

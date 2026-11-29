@@ -1,5 +1,5 @@
 import { motion, type Variants } from 'motion/react';
-import { Github, Linkedin } from 'lucide-react';
+import { FileText, Github, Linkedin } from 'lucide-react';
 import { heroData } from '../../data/hero';
 import { easing } from '../../styles/motion';
 
@@ -58,9 +58,18 @@ export function HeroContent() {
 
       {/* Social icons row */}
       <motion.div
-        className="mt-6 flex items-center justify-center gap-4"
+        className="mt-8 flex items-center justify-center gap-5"
         variants={childVariants}
       >
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cleanroom transition-colors duration-300 hover:bg-accent"
+        >
+          <FileText size={16} strokeWidth={1.75} aria-hidden="true" />
+          Resume
+        </a>
         {heroData.socialLinks.map((link) => {
           const Icon = iconMap[link.icon as keyof typeof iconMap];
           return (
@@ -72,7 +81,7 @@ export function HeroContent() {
               aria-label={link.platform}
               className="text-silicon-800 transition-colors duration-300 hover:text-accent"
             >
-              <Icon size={20} strokeWidth={1.5} />
+              <Icon size={22} strokeWidth={1.5} />
             </a>
           );
         })}

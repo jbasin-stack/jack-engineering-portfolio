@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useLenis } from 'lenis/react';
+import { useScrollLock } from '../../hooks/useScrollLock';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import type { Project } from '../../types/data';
 import {
@@ -26,19 +25,7 @@ interface ProjectDetailProps {
 /** Full project detail rendered inside Dialog (desktop) or Drawer (mobile). */
 export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProps) {
   const isMobile = useIsMobile();
-  const lenis = useLenis();
-
-  // Lock Lenis scroll when dialog/drawer is open (same pattern as MobileMenu)
-  useEffect(() => {
-    if (open) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
-    }
-    return () => {
-      lenis?.start();
-    };
-  }, [open, lenis]);
+  useScrollLock(open);
 
   if (!project) return null;
 
@@ -109,7 +96,7 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="max-h-[95vh] overflow-y-auto p-0" data-lenis-prevent>
+        <DrawerContent className="max-h-[95vh] overflow-y-auto p-0">
           <DrawerHeader className="p-6 pb-0">
             <DrawerTitle className="text-xl font-bold text-ink">
               {project.title}
@@ -126,7 +113,7 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto sm:max-w-4xl" data-lenis-prevent>
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-ink">
             {project.title}

@@ -200,7 +200,7 @@ export function Timeline() {
                 {isDesktop && showYear && (
                   <span
                     className={clsx(
-                      'absolute -translate-y-1/2 text-5xl font-bold tabular-nums tracking-tight transition-opacity duration-300 lg:text-6xl',
+                      'absolute -translate-y-1/2 font-heading text-5xl font-bold tabular-nums tracking-tight transition-opacity duration-300 lg:text-6xl',
                       'text-tl-year',
                       lit ? 'opacity-100' : 'opacity-60',
                     )}
@@ -267,7 +267,7 @@ function TimelineCard({
       )}
     >
       {showYearMobile && (
-        <span className="mb-3 block text-3xl font-bold tabular-nums tracking-tight text-tl-year md:hidden">
+        <span className="mb-3 block font-heading text-3xl font-bold tabular-nums tracking-tight text-tl-year md:hidden">
           {year}
         </span>
       )}

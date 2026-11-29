@@ -56,6 +56,55 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'patch-antenna-array',
+    title: '4×1 Microstrip Patch Antenna Array',
+    brief:
+      'A 5.8 GHz array on FR-4, simulated, fabricated, and measured, then extended with stacked parasitic patches.',
+    summary:
+      'UW EE 464/574 project. Four 5.8 GHz patches on a 1.6 mm FR-4 board are fed by a corporate network whose two quarter-wave transformers match every element to a single 50 Ω SMA port. The array was simulated in Ansys HFSS, laid out in Altium Designer, fabricated, and measured, exceeding every specification with 632 MHz of measured bandwidth and 9.18 dBi peak gain. A second version stacks a parasitic patch above each element, which doubled the measured bandwidth to 1.3 GHz and raised simulated peak gain to 11.1 dBi while keeping the array’s radiation pattern.',
+    thumbnail: '/projects/patch-antenna.webp',
+    images: [
+      '/projects/patch-antenna-layout.webp',
+      '/projects/patch-antenna-s11.webp',
+      '/projects/patch-antenna-pattern.webp',
+    ],
+    domain: 'RF',
+    techStack: ['Ansys HFSS', 'Altium Designer', 'FR-4', 'Corporate feed', 'VNA measurement'],
+    links: [
+      {
+        label: 'Paper (PDF)',
+        url: '/papers/A 4×1 Microstrip Patch Antenna Array.pdf',
+      },
+    ],
+    featured: false,
+  },
+  {
+    id: 'cmos-5t-ota',
+    title: 'CMOS 5T Operational Transconductance Amplifier',
+    brief: 'A five-transistor OTA sized and optimized in Cadence Virtuoso for 1.40 GHz GBW.',
+    summary:
+      'A five-transistor OTA in gpdk045: a differential pair, a current-mirror load, and a tail current source. The amplifier was sized, simulated, and optimized in Cadence Virtuoso using sensitivity analysis and transistor-level optimization, reaching 22.2 dB of gain, 1.40 GHz gain-bandwidth, and 108 MHz bandwidth while meeting the stability requirements.',
+    thumbnail: '/projects/cmos-5t-ota.svg',
+    images: [],
+    domain: 'Analog',
+    techStack: ['Cadence Virtuoso', 'Spectre', 'gpdk045', 'Sensitivity analysis'],
+    links: [],
+    featured: false,
+  },
+  {
+    id: 'pipelined-cpu',
+    title: 'Pipelined CPU',
+    brief: 'A 5-stage pipelined LEGv8 CPU with forwarding, 2.7× faster than the non-pipelined design.',
+    summary:
+      'A 5-stage pipelined CPU built in SystemVerilog on ARM’s LEGv8 instruction set. Forwarding hardware resolves data hazards and improved CPI by 70%, and benchmark programs in LEGv8 assembly, simulated in ModelSim, confirmed a 2.7× speedup over the non-pipelined implementation.',
+    thumbnail: '/projects/pipelined-cpu.svg',
+    images: [],
+    domain: 'Digital',
+    techStack: ['SystemVerilog', 'LEGv8 Assembly', 'ModelSim'],
+    links: [],
+    featured: false,
+  },
+  {
     id: 'schottky-diode-fabrication',
     title: 'Schottky Diode Fabrication',
     brief: 'Semiconductor device fabrication from wafer to characterization',

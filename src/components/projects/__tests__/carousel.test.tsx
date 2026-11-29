@@ -8,11 +8,6 @@ vi.mock('embla-carousel-react', () => ({
   default: () => [vi.fn(), null],
 }));
 
-// Mock lenis/react to avoid scroll context issues in jsdom
-vi.mock('lenis/react', () => ({
-  useLenis: () => null,
-}));
-
 // Mock matchMedia for useIsMobile hook in jsdom
 beforeAll(() => {
   Object.defineProperty(window, 'matchMedia', {
@@ -77,8 +72,8 @@ describe('ProjectCarousel', () => {
     expect(section).toBeDefined();
   });
 
-  it('carousel coexists with Lenis via touch-action', () => {
-    // PROJ-05: Lenis coexistence -- touchAction pan-y delegates vertical scroll to browser/Lenis
+  it('carousel keeps vertical page scroll via touch-action', () => {
+    // PROJ-05: touchAction pan-y delegates vertical scroll to the browser
     render(<ProjectCarousel />);
     const container = document.querySelector('[style*="touch-action"]') ||
       document.querySelector('[style*="touchAction"]');
