@@ -27,16 +27,13 @@
   --color-uw-gold: oklch(0.567 0.060 89);
 
 
-  /* Timeline band (dark) */
-  --color-tl-heading: oklch(0.97 0.01 250);
-  --color-tl-title: oklch(0.96 0.01 250);
-  --color-tl-body: oklch(0.82 0.02 250);
-  --color-tl-date: oklch(0.82 0.10 235);
-  --color-tl-year: oklch(0.80 0.12 235);
-  --color-tl-track: oklch(0.65 0.12 245 / 0.28);
-  --color-tl-glow: oklch(0.72 0.17 240);
-  --color-tl-core: oklch(0.93 0.07 225);
-  --color-tl-leader: oklch(0.78 0.10 235 / 0.7);
+  /* Timeline path */
+  --color-tl-track: oklch(0.55 0.15 250 / 0.2);
+  --color-tl-glow: oklch(0.58 0.19 252);
+  --color-tl-leader: oklch(0.55 0.15 250 / 0.45);
+
+  /* Mono for eyebrows, dates, tags */
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Tracking */
   --tracking-architectural: 0.08em;
@@ -280,39 +277,51 @@
 }
 
 
-/* ---------- Timeline band ---------- */
-.timeline-band {
-  background-color: oklch(0.2 0.04 258);
-  background-image:
-    linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: center top;
-}
-
-.tl-card {
-  background: oklch(0.24 0.04 258 / 0.78);
-  border: 1px solid oklch(1 0 0 / 0.08);
-  backdrop-filter: blur(2px);
-}
-
-.tl-image {
-  box-shadow:
-    0 0 0 1px oklch(0.78 0.09 85 / 0.55),
-    0 0 28px -6px oklch(0.78 0.09 85 / 0.35);
-  background: oklch(0.97 0 0);
-}
-
+/* ---------- Timeline ---------- */
 .tl-node {
-  background: oklch(0.3 0.06 250);
-  border: 2px solid oklch(0.7 0.14 240);
+  background: var(--color-card);
+  border: 2px solid oklch(0.55 0.15 250 / 0.45);
 }
 
 .tl-node-lit {
-  background: oklch(0.93 0.07 225);
+  background: var(--color-tl-glow);
+  border-color: var(--color-tl-glow);
   box-shadow:
-    0 0 0 4px oklch(0.72 0.17 240 / 0.25),
-    0 0 18px oklch(0.72 0.17 240 / 0.6);
+    0 0 0 4px oklch(0.58 0.19 252 / 0.16),
+    0 0 14px oklch(0.58 0.19 252 / 0.45);
+}
+
+/* ---------- Section headings ---------- */
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.section-heading.items-center .section-eyebrow::before,
+.section-eyebrow::after {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background: oklch(0.55 0.15 250 / 0.4);
 }
 
 /* Display face for headings, name, and timeline years */

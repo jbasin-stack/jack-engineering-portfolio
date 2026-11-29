@@ -1,30 +1,50 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from 'motion/react';
 import clsx from 'clsx';
-import { easing } from '../../styles/motion';
+import { easing, fadeUpVariant } from '../../styles/motion';
 import { milestones } from '../../data/timeline';
 import type { TimelineMilestone } from '../../types/data';
 
 /*
  * Weaving timeline.
- * Desktop: a glowing path swings between a node in one half of the grid and a
- * node in the other half; each card sits in the half opposite its node, and the
- * path only crosses the centre line inside the gap between two cards.
+ * Desktop: the path swings between a node in one half of the grid and a node
+ * in the other half; each card sits in the half opposite its node, and the
+ * path crosses the centre line only inside the gap between two cards.
  * Mobile: the same path weaves gently inside a narrow left rail.
- * The page scrolls natively; the path's lit portion is a clip that tracks a
- * line 60% down the viewport. Only transform and opacity animate.
+ *
+ * The page scrolls natively. A spring smooths the lit front so mouse-wheel
+ * steps don't make it jump, and the front is drawn with pathLength (round
+ * caps) so its leading edge follows the curve instead of being cut flat.
  */
 
 const MD_QUERY = '(min-width: 768px)';
 
 type Node = { x: number; y: number; side: 'left' | 'right'; top: number; bottom: number };
 type Geometry = { width: number; height: number; nodes: Node[]; path: string };
+type Lookup = { total: number; ys: number[]; ls: number[]; nodeLens: number[] };
+
+// Glow stack: wide, faint layers down to a thin solid core give a soft falloff.
+const GLOW_DESKTOP = [
+  { w: 26, o: 0.05 },
+  { w: 16, o: 0.09 },
+  { w: 9, o: 0.16 },
+  { w: 4.5, o: 0.42 },
+  { w: 2.25, o: 1 },
+];
+const GLOW_MOBILE = [
+  { w: 16, o: 0.06 },
+  { w: 9, o: 0.12 },
+  { w: 4, o: 0.4 },
+  { w: 2, o: 1 },
+];
 
 function yearOf(date: string) {
   return date.match(/\d{4}/)?.[0] ?? date;
@@ -52,9 +72,9 @@ function buildPath(nodes: Node[], height: number, desktop: boolean) {
     const a = nodes[i - 1];
     const b = nodes[i];
     if (desktop) {
-      // Start the swing before card A ends and finish it after card B starts.
-      // With vertical tangents the path is still within ~30% of its own side
-      // at those points, so it clears both cards and crosses mid-gap.
+      // Begin the swing before card A ends and finish it after card B starts.
+      // With vertical tangents the path is still near its own side at those
+      // points, so it clears both cards and crosses mid-gap.
       const reach = Math.min(72, (b.y - a.y) / 3);
       const ys = Math.max(a.y, a.bottom - reach);
       const ye = Math.min(b.y, b.top + reach);
@@ -69,14 +89,54 @@ function buildPath(nodes: Node[], height: number, desktop: boolean) {
   return d.join(' ');
 }
 
+function lengthAtY(ys: number[], ls: number[], y: number) {
+  if (y <= ys[0]) return 0;
+  if (y >= ys[ys.length - 1]) return ls[ls.length - 1];
+  let lo = 0;
+  let hi = ys.length - 1;
+  while (hi - lo > 1) {
+    const m = (lo + hi) >> 1;
+    if (ys[m] < y) lo = m;
+    else hi = m;
+  }
+  const t = ys[hi] === ys[lo] ? 0 : (y - ys[lo]) / (ys[hi] - ys[lo]);
+  return ls[lo] + t * (ls[hi] - ls[lo]);
+}
+
+/** Sample the path so a scroll depth (y) can be turned into a length along it. */
+function buildLookup(path: SVGPathElement | null, nodes: Node[]): Lookup | null {
+  if (!path || typeof path.getTotalLength !== 'function') return null;
+  let total = 0;
+  try {
+    total = path.getTotalLength();
+  } catch {
+    return null;
+  }
+  if (!total) return null;
+  const steps = Math.max(200, Math.ceil(total / 8));
+  const ys: number[] = [];
+  const ls: number[] = [];
+  let maxY = -Infinity;
+  for (let i = 0; i <= steps; i++) {
+    const l = (total * i) / steps;
+    // y never decreases along this path; the running max guards float noise
+    maxY = Math.max(maxY, path.getPointAtLength(l).y);
+    ys.push(maxY);
+    ls.push(l);
+  }
+  const nodeLens = nodes.map((n) => lengthAtY(ys, ls, n.y));
+  return { total, ys, ls, nodeLens };
+}
+
 export function Timeline() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = !!useReducedMotion();
   const isDesktop = useIsDesktop();
-  const clipId = useId().replace(/:/g, '');
   const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pathRef = useRef<SVGPathElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const lookupRef = useRef<Lookup | null>(null);
   const [geo, setGeo] = useState<Geometry>({ width: 0, height: 0, nodes: [], path: '' });
-  const [litCount, setLitCount] = useState(reduceMotion ? milestones.length : 0);
+  const [litCount, setLitCount] = useState(0);
 
   const measure = useCallback(() => {
     const track = trackRef.current;
@@ -88,7 +148,7 @@ export function Timeline() {
       const r = card?.getBoundingClientRect();
       const top = r ? r.top - box.top : 0;
       const bottom = r ? r.bottom - box.top : 0;
-      const side: Node['side'] = isDesktop ? (i % 2 === 0 ? 'left' : 'right') : i % 2 === 0 ? 'left' : 'right';
+      const side: Node['side'] = i % 2 === 0 ? 'left' : 'right';
       const x = isDesktop ? (side === 'left' ? width * 0.25 : width * 0.75) : side === 'left' ? 10 : 30;
       return { x, y: (top + bottom) / 2, side, top, bottom };
     });
@@ -106,28 +166,64 @@ export function Timeline() {
 
   // Lit front follows a line 60% down the viewport through the track.
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 60%', 'end 60%'] });
-  const clipScale = useTransform(scrollYProgress, (p) => (reduceMotion ? 1 : p));
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.6, restDelta: 0.0002 });
+  const progress = reduceMotion ? scrollYProgress : smooth;
 
-  useMotionValueEvent(scrollYProgress, 'change', (p) => {
-    if (reduceMotion || geo.height === 0) return;
-    const front = p * geo.height;
-    const n = geo.nodes.filter((node) => node.y <= front + 1).length;
-    if (n !== litCount) setLitCount(n);
+  const litLength = useMotionValue(0);
+  const litFraction = useTransform(litLength, (l) => {
+    const total = lookupRef.current?.total ?? 0;
+    return total ? l / total : 0;
   });
+  const litOpacity = useTransform(litLength, (l) => (l < 1 ? 0 : 1));
 
-  useEffect(() => {
-    if (reduceMotion) setLitCount(milestones.length);
-  }, [reduceMotion]);
+  // Glowing head that rides the front of the lit path
+  const headX = useMotionValue(0);
+  const headY = useMotionValue(0);
+  const headOpacity = useMotionValue(0);
 
+  const update = useCallback(
+    (p: number) => {
+      const lk = lookupRef.current;
+      const path = pathRef.current;
+      if (!lk || !path) return;
+      const l = reduceMotion ? lk.total : lengthAtY(lk.ys, lk.ls, Math.min(1, Math.max(0, p)) * geo.height);
+      litLength.set(l);
+      const pt = path.getPointAtLength(l);
+      headX.set(pt.x);
+      headY.set(pt.y);
+      headOpacity.set(reduceMotion || l < 1 || l > lk.total - 1 ? 0 : 1);
+      const n = lk.nodeLens.filter((nl) => nl <= l + 0.5).length;
+      setLitCount((prev) => (prev === n ? prev : n));
+    },
+    [geo.height, headOpacity, headX, headY, litLength, reduceMotion],
+  );
+
+  // Rebuild the y → length lookup whenever the path changes, then redraw
+  useLayoutEffect(() => {
+    lookupRef.current = buildLookup(pathRef.current, geo.nodes);
+    update(progress.get());
+  }, [geo, progress, update]);
+
+  useMotionValueEvent(progress, 'change', update);
+
+  const glow = isDesktop ? GLOW_DESKTOP : GLOW_MOBILE;
   let previousYear = '';
 
   return (
-    <section
-      id="timeline"
-      className="timeline-band relative overflow-hidden px-6 py-24 md:py-32"
-    >
+    <section id="timeline" className="relative overflow-hidden px-6 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-2xl font-bold text-tl-heading">Timeline</h2>
+        <motion.h2
+          className="section-heading"
+          variants={fadeUpVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <span aria-hidden="true" className="section-eyebrow">
+            03
+          </span>
+          Timeline
+        </motion.h2>
 
         <div ref={trackRef} className="relative mt-16 md:mt-20">
           {/* Path layer */}
@@ -139,26 +235,28 @@ export function Timeline() {
             preserveAspectRatio="none"
           >
             <defs>
-              <clipPath id={clipId}>
-                <motion.rect
-                  x={-40}
-                  y={0}
-                  width={geo.width + 80}
-                  height={geo.height}
-                  style={{ scaleY: clipScale, originY: 0, transformBox: 'fill-box' }}
-                />
-              </clipPath>
+              <radialGradient id="tl-head-glow">
+                <stop offset="0%" stopColor="var(--color-tl-glow)" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="var(--color-tl-glow)" stopOpacity="0" />
+              </radialGradient>
             </defs>
 
-            {/* Unlit track */}
-            <path d={geo.path} fill="none" strokeWidth={2} className="stroke-tl-track" />
+            {/* Unlit track (also the measured reference path) */}
+            <path ref={pathRef} d={geo.path} fill="none" strokeWidth={2} className="stroke-tl-track" />
 
-            {/* Lit path: three stacked strokes give the glow without a blur filter */}
-            <g clipPath={`url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <path d={geo.path} strokeWidth={isDesktop ? 16 : 10} className="stroke-tl-glow opacity-15" />
-              <path d={geo.path} strokeWidth={isDesktop ? 7 : 5} className="stroke-tl-glow opacity-40" />
-              <path d={geo.path} strokeWidth={2.5} className="stroke-tl-core" />
-            </g>
+            {/* Lit path */}
+            <motion.g fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: litOpacity }}>
+              {glow.map((layer) => (
+                <motion.path
+                  key={layer.w}
+                  d={geo.path}
+                  strokeWidth={layer.w}
+                  strokeOpacity={layer.o}
+                  className="stroke-tl-glow"
+                  style={{ pathLength: litFraction }}
+                />
+              ))}
+            </motion.g>
 
             {/* Dashed leaders from node to card (desktop only) */}
             {isDesktop &&
@@ -171,15 +269,22 @@ export function Timeline() {
                     x2={toX}
                     y1={node.y}
                     y2={node.y}
-                    strokeWidth={1}
+                    strokeWidth={1.25}
                     strokeDasharray="2 6"
+                    strokeLinecap="round"
                     className={clsx(
                       'stroke-tl-leader transition-opacity duration-300',
-                      i < litCount ? 'opacity-100' : 'opacity-30',
+                      i < litCount ? 'opacity-100' : 'opacity-40',
                     )}
                   />
                 );
               })}
+
+            {/* Head glow */}
+            <motion.g style={{ x: headX, y: headY, opacity: headOpacity }}>
+              <circle r={isDesktop ? 22 : 14} fill="url(#tl-head-glow)" />
+              <circle r={isDesktop ? 3.5 : 3} className="fill-tl-glow" />
+            </motion.g>
           </svg>
 
           {/* Nodes and year markers */}
@@ -193,17 +298,13 @@ export function Timeline() {
                   data-testid="timeline-dot"
                   className={clsx(
                     'tl-node absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[opacity,transform] duration-300',
-                    lit ? 'tl-node-lit scale-100 opacity-100' : 'scale-75 opacity-50',
+                    lit ? 'tl-node-lit scale-100' : 'scale-90',
                   )}
                   style={{ left: node.x, top: node.y }}
                 />
                 {isDesktop && showYear && (
                   <span
-                    className={clsx(
-                      'absolute -translate-y-1/2 font-heading text-5xl font-bold tabular-nums tracking-tight transition-opacity duration-300 lg:text-6xl',
-                      'text-tl-year',
-                      lit ? 'opacity-100' : 'opacity-60',
-                    )}
+                    className="absolute -translate-y-1/2 font-heading text-5xl font-semibold tabular-nums tracking-tight text-accent lg:text-6xl"
                     style={
                       node.side === 'left'
                         ? { right: geo.width - node.x + 32, top: node.y }
@@ -229,7 +330,7 @@ export function Timeline() {
                   milestone={milestone}
                   index={i}
                   showYearMobile={showYear}
-                  reduceMotion={!!reduceMotion}
+                  reduceMotion={reduceMotion}
                   cardRef={(el) => {
                     cardRefs.current[i] = el;
                   }}
@@ -254,7 +355,7 @@ function TimelineCard({
   index: number;
   showYearMobile: boolean;
   reduceMotion: boolean;
-  cardRef: (el: HTMLDivElement | null) => void;
+  cardRef: (el: HTMLElement | null) => void;
 }) {
   const cardOnRight = index % 2 === 0;
   const year = yearOf(milestone.date);
@@ -267,7 +368,7 @@ function TimelineCard({
       )}
     >
       {showYearMobile && (
-        <span className="mb-3 block font-heading text-3xl font-bold tabular-nums tracking-tight text-tl-year md:hidden">
+        <span className="mb-3 block font-heading text-3xl font-semibold tabular-nums tracking-tight text-accent md:hidden">
           {year}
         </span>
       )}
@@ -278,7 +379,7 @@ function TimelineCard({
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.4, ease: easing.out }}
         className={clsx(
-          'tl-card rounded-xl p-4 sm:p-5 md:p-6',
+          'rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5 md:p-6',
           cardOnRight ? 'md:col-start-2' : 'md:col-start-1 md:row-start-1',
         )}
       >
@@ -290,16 +391,14 @@ function TimelineCard({
             height={600}
             loading="lazy"
             decoding="async"
-            className="tl-image mb-5 aspect-[16/10] w-full rounded-lg object-cover"
+            className="mb-5 aspect-[16/10] w-full rounded-lg object-cover ring-1 ring-border"
           />
         )}
-        <p className="text-sm font-medium uppercase tracking-[0.08em] tabular-nums text-tl-date">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-accent">
           {milestone.date}
         </p>
-        <h3 className="mt-2 text-lg font-semibold leading-snug text-tl-title md:text-xl">
-          {milestone.title}
-        </h3>
-        <p className="mt-2 text-base leading-relaxed text-tl-body">{milestone.description}</p>
+        <h3 className="mt-2 text-lg font-semibold leading-snug text-ink md:text-xl">{milestone.title}</h3>
+        <p className="mt-2 text-base leading-relaxed text-silicon-600">{milestone.description}</p>
       </motion.article>
     </li>
   );

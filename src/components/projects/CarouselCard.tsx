@@ -40,7 +40,7 @@ export function CarouselCard({ project, onClick }: CarouselCardProps) {
       <div className="p-5">
         <h3 className="text-lg font-bold text-ink leading-tight">{project.title}</h3>
         <p className="text-sm text-silicon-600 mt-2 line-clamp-2 leading-relaxed">{project.brief}</p>
-        <span className="inline-block rounded-full bg-accent/10 dark:bg-accent/20 px-3 py-1 text-xs font-semibold text-accent mt-4 tracking-wide uppercase">
+        <span className="inline-block rounded-full bg-accent/10 dark:bg-accent/20 px-3 py-1 font-mono text-[0.6875rem] font-medium text-accent mt-4 tracking-[0.08em] uppercase">
           {project.domain}
         </span>
       </div>

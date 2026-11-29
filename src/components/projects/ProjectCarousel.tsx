@@ -80,9 +80,10 @@ export function ProjectCarousel() {
     >
       <div className="mx-auto max-w-5xl">
         <motion.h2
-          className="text-2xl font-bold text-ink"
+          className="section-heading"
           variants={fadeUpVariant}
         >
+          <span aria-hidden="true" className="section-eyebrow">04</span>
           Projects
         </motion.h2>
 

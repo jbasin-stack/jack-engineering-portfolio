@@ -28,9 +28,10 @@ export function Contact() {
         <div className="mx-auto max-w-5xl text-center">
           {/* Section heading */}
           <motion.h2
-            className="text-2xl font-bold text-ink"
+            className="section-heading items-center"
             variants={fadeUpVariant}
           >
+            <span aria-hidden="true" className="section-eyebrow">06</span>
             Say Hello
           </motion.h2>
 

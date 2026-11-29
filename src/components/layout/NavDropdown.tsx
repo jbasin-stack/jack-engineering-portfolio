@@ -7,10 +7,9 @@ interface NavDropdownProps {
   item: NavItem;
   activeSection: string;
   onNavigate: (href: string) => void;
-  dark?: boolean;
 }
 
-export function NavDropdown({ item, activeSection, onNavigate, dark = false }: NavDropdownProps) {
+export function NavDropdown({ item, activeSection, onNavigate }: NavDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   // Check if any child section is currently active
@@ -27,13 +26,9 @@ export function NavDropdown({ item, activeSection, onNavigate, dark = false }: N
       {/* Trigger button */}
       <button
         className={`text-sm transition-colors duration-300 flex items-center gap-1 ${
-          dark
-            ? anyChildActive
-              ? 'text-tl-title font-medium'
-              : 'text-tl-body hover:text-tl-title'
-            : anyChildActive
-              ? 'text-ink font-medium'
-              : 'text-silicon-600 hover:text-ink'
+          anyChildActive
+            ? 'text-ink font-medium'
+            : 'text-silicon-600 hover:text-ink'
         }`}
       >
         {item.label}

@@ -42,9 +42,10 @@ export function WhoAmI() {
             {/* Bio text */}
             <div>
               <motion.h2
-                className="text-2xl font-bold text-ink"
+                className="section-heading"
                 variants={fadeUpVariant}
               >
+                <span aria-hidden="true" className="section-eyebrow">01</span>
                 Who I Am
               </motion.h2>
 
