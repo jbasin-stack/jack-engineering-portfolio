@@ -2,7 +2,7 @@ import type { ContactData } from '../types/data';
 
 export const contactData: ContactData = {
   tagline: 'Open to Summer 2027 internships in analog and mixed-signal IC design',
-  email: 'jbasin@uw.edu',
+  email: 'jack5b@outlook.com',
   resumePath: '/resume.pdf',
   socialLinks: [
     {
