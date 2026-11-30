@@ -61,6 +61,16 @@ export interface Project {
   featured: boolean;
   /** Shown as a badge for work that is still underway */
   status?: string;
+  /** Short structured write-up shown in the project detail view */
+  writeup?: ProjectWriteup;
+}
+
+export interface ProjectWriteup {
+  what: string;
+  why?: string;
+  how?: string;
+  problems?: string;
+  learned?: string;
 }
 
 export interface Paper {

@@ -16,6 +16,14 @@ import {
   DrawerDescription,
 } from '../ui/drawer';
 
+const WRITEUP_PARTS = [
+  ['what', 'What it is'],
+  ['why', 'Why'],
+  ['how', 'How I did it'],
+  ['problems', 'Problems I hit'],
+  ['learned', 'What I learned'],
+] as const;
+
 interface ProjectDetailProps {
   project: Project | null;
   open: boolean;
@@ -50,7 +58,7 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
         ))}
       </div>
 
-      {/* Content column — sticky on desktop so it stays pinned while scrolling through images */}
+      {/* Content column, sticky on desktop so it stays pinned while scrolling through images */}
       <div className="flex flex-col gap-4 md:sticky md:top-6 md:self-start">
         {/* Domain pill */}
         <span className="inline-block w-fit rounded-full bg-silicon-50 px-3 py-1 text-xs font-medium text-silicon-600">
@@ -61,8 +69,20 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
           <p className="status-badge self-start">{project.status}</p>
         )}
 
-        {/* Summary */}
-        <p className="text-silicon-600 leading-relaxed">{project.summary}</p>
+        {project.writeup ? (
+          <dl className="flex flex-col gap-4">
+            {WRITEUP_PARTS.map(([key, label]) =>
+              project.writeup?.[key] ? (
+                <div key={key}>
+                  <dt className="font-heading text-sm font-semibold text-ink">{label}</dt>
+                  <dd className="mt-1 leading-relaxed text-silicon-600">{project.writeup[key]}</dd>
+                </div>
+              ) : null,
+            )}
+          </dl>
+        ) : (
+          <p className="text-silicon-600 leading-relaxed">{project.summary}</p>
+        )}
 
         {/* Tech stack tags */}
         <div className="flex flex-wrap gap-2">

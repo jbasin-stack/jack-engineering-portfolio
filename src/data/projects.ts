@@ -6,8 +6,14 @@ export const projects: Project[] = [
     title: 'Curvature-Compensated Bandgap Reference',
     brief:
       'A TSMC 180 nm bandgap that holds 0.94 ppm/K from −40 to 120 °C after layout, at 41 µW.',
-    summary:
-      'UW EE 473/538 project. A plain bandgap cancels only the slope of V_EB, so the leftover T·lnT curvature bowed the uncompensated prototype by 1.31 mV across −40 to 120 °C. Following Leung, Mok and Leung (JSSC 2003), the design adds one small P+ diffusion resistor (rpplus) whose positive TC, set against the negative-TC poly resistors, adds a T² term that cancels the quadratic part of that bow without an extra branch or current. A gpdk180 comparison of four topologies picked a 24:1 PNP ratio, which kept the curvature result while cutting noise 17% and op-amp error gain 35%. The TSMC layout surrounds the single Q2 with the 24 Q1 units in a 5×5 common-centroid grid, interleaves the resistor units with dummies, and splits the mirror as M01 M02 M02 M01. Extraction added wire resistance in the resistor string and pushed drift from 0.146 to 1.42 mV; lengthening a dedicated trim unit (R2T) from 3.96 to 4.40 µm brought it back to 0.187 mV. Final post-layout numbers: 1.238 V output, 0.94 ppm/K, 41.35 µW, 98 µVrms noise, start-up in 4.3 µs, and a 196.9 dB figure of merit. The op-amp is an ideal model (gain 10⁴), and BJT and resistor corners were not available in the kit, so a real op-amp and Monte Carlo are the next steps.',
+    summary: 'A voltage reference in TSMC 180 nm that holds 1.238 V to 0.94 ppm/K from −40 to 120 °C after layout, at 41 µW.',
+    writeup: {
+      what: 'A voltage reference in TSMC 180 nm that holds 1.238 V to 0.94 ppm/K from −40 to 120 °C after layout, at 41 µW.',
+      why: 'A standard bandgap cancels only the linear part of the base-emitter voltage’s temperature drift. The leftover curvature bowed my uncompensated version by 1.31 mV.',
+      how: 'One small P+ resistor with the opposite temperature coefficient adds a T² term that cancels most of the curvature (Leung, Mok and Leung, JSSC 2003). I compared four topologies in gpdk180 first, then laid out the TSMC version with a common-centroid PNP array and interleaved resistors.',
+      problems: 'This was my first layout through LVS, and well taps, guard rings and resistor values took most of the time. Extraction then pushed drift to 1.42 mV; lengthening a trim resistor brought it back to 0.187 mV.',
+      learned: 'Build the trim in before layout. Area dominated the figure of merit, so the next version gets a denser layout, a real op-amp in place of the ideal one I simulated with, and Monte Carlo runs.',
+    },
     thumbnail: '/projects/bandgap-reference.webp',
     images: ['/projects/bandgap-reference-vref.webp'],
     domain: 'Analog',
@@ -26,8 +32,12 @@ export const projects: Project[] = [
     title: 'Optical Transceiver Tapeout',
     brief:
       'Capstone: leading the CML buffer and transmitter block of a SerDes-based optical transceiver that our team will tape out and test.',
-    summary:
-      'UW ECE Integrated Systems capstone, running through winter and spring quarters of 2027. A four-person team is designing the electronic side of an optical transceiver built around a SerDes link, then taping it out and validating the silicon. I lead the transmitter block, including its current-mode logic (CML) buffer.',
+    summary: 'The electronic side of an optical transceiver built around a SerDes link, designed by a four-person team over winter and spring quarters 2027.',
+    writeup: {
+      what: 'The electronic side of an optical transceiver built around a SerDes link, designed by a four-person team over winter and spring quarters 2027.',
+      why: 'UW ECE Integrated Systems capstone, carried from design through tapeout and testing of real silicon.',
+      how: 'I lead the transmitter block, including its current-mode logic (CML) buffer, designed in Cadence Virtuoso.',
+    },
     thumbnail: '/projects/cml-buffer.svg',
     images: [],
     domain: 'Analog',
@@ -41,8 +51,14 @@ export const projects: Project[] = [
     title: 'Real-Time Adaptive Audio Interference Cancellation',
     brief:
       'Closed-loop system that hunts down an interference tone and retunes an analog notch filter onto it.',
-    summary:
-      'UW ECE Departmental Honors project (advised by Prof. H. Naghavi). A laptop plays music contaminated by a single interference tone; a Tektronix TDS2004B captures the waveform and computes its FFT; a Python detector windows the spectrum, finds the peak within 2-20 kHz, and requires it to persist across five consecutive frames before acting. The confirmed frequency is sent over serial to an Arduino Nano, which inverts f₀ = 1/(2πRC) to solve for the tap code D and drives an MCP4251 dual digital potentiometer over SPI. Those two wipers are the integrator resistors of a Tow–Thomas biquad built from four OP484 op-amps on ±5 V rails, so the notch center slides onto the interferer while the 10 kΩ feedback resistor and 10 nF capacitors hold bandwidth fixed at 1.59 kHz. Measured attenuation was −10 to −30 dB with Q ranging from 1.26 at 2 kHz to 12.6 at 20 kHz. With only 256 taps on the digipot, the notch can land up to ~1 kHz off target, and the interactive explainer shows that quantization limit.',
+    summary: 'A system that finds an interference tone in an audio signal and moves an analog notch filter onto it in real time.',
+    writeup: {
+      what: 'A system that finds an interference tone in an audio signal and moves an analog notch filter onto it in real time.',
+      why: 'A fixed notch only works when you know the interference frequency ahead of time. This was my UW ECE Departmental Honors project, advised by Prof. H. Naghavi.',
+      how: 'An oscilloscope captures the signal, Python finds the FFT peak between 2 and 20 kHz, and an Arduino sets a digital potentiometer that retunes a Tow–Thomas biquad. Bandwidth stays fixed at 1.59 kHz while the center frequency moves.',
+      problems: 'The digipot has only 256 taps, so the notch can land up to about 1 kHz off target. A peak has to hold for five frames before the filter moves, so one stray spike can’t retune it.',
+      learned: 'Measured attenuation reached 10 to 30 dB. The resolution of the digital control, not the analog filter, set the accuracy.',
+    },
     thumbnail: '/projects/anc-interference-cancellation.jpg',
     images: [
       '/projects/anc-interference-cancellation-spectrum.jpg',
@@ -75,8 +91,13 @@ export const projects: Project[] = [
     title: '4×1 Microstrip Patch Antenna Array',
     brief:
       'A 5.8 GHz array on FR-4, simulated, fabricated, and measured, then extended with stacked parasitic patches.',
-    summary:
-      'UW EE 464 project. Four 5.8 GHz patches on a 1.6 mm FR-4 board are fed by a corporate network whose two quarter-wave transformers match every element to a single 50 Ω SMA port. The array was simulated in Ansys HFSS, laid out in Altium Designer, fabricated, and measured, exceeding every specification with 632 MHz of measured bandwidth and 9.18 dBi peak gain. A second version stacks a parasitic patch above each element, which doubled the measured bandwidth to 1.3 GHz and raised simulated peak gain to 11.1 dBi while keeping the array’s radiation pattern.',
+    summary: 'A four-element 5.8 GHz patch antenna array on FR-4, designed, fabricated and measured for EE 464.',
+    writeup: {
+      what: 'A four-element 5.8 GHz patch antenna array on FR-4, designed, fabricated and measured for EE 464.',
+      how: 'Simulated in Ansys HFSS and laid out in Altium. A corporate feed with two quarter-wave transformers matches all four patches to one 50 Ω SMA port. The first build met every spec with 632 MHz of measured bandwidth and 9.18 dBi gain.',
+      problems: 'A plain patch array is narrowband. To widen it, I stacked a parasitic patch above each element.',
+      learned: 'Stacking doubled the measured bandwidth to 1.3 GHz and raised simulated gain to 11.1 dBi without changing the radiation pattern.',
+    },
     thumbnail: '/projects/patch-antenna.webp',
     images: [
       '/projects/patch-antenna-layout.webp',
@@ -97,8 +118,11 @@ export const projects: Project[] = [
     id: 'cmos-5t-ota',
     title: 'CMOS 5T Operational Transconductance Amplifier',
     brief: 'A five-transistor OTA sized and optimized in Cadence Virtuoso for 1.40 GHz GBW.',
-    summary:
-      'A five-transistor OTA in gpdk045: a differential pair, a current-mirror load, and a tail current source. The amplifier was sized, simulated, and optimized in Cadence Virtuoso using sensitivity analysis and transistor-level optimization, reaching 22.2 dB of gain, 1.40 GHz gain-bandwidth, and 108 MHz bandwidth while meeting the stability requirements.',
+    summary: 'A five-transistor OTA in gpdk045 with 22.2 dB gain, 1.40 GHz GBW and 108 MHz bandwidth.',
+    writeup: {
+      what: 'A five-transistor OTA in gpdk045 with 22.2 dB gain, 1.40 GHz GBW and 108 MHz bandwidth.',
+      how: 'Sized and simulated in Cadence Virtuoso, then tuned with sensitivity analysis and transistor-level optimization while meeting the stability requirements.',
+    },
     thumbnail: '/projects/cmos-5t-ota.svg',
     images: [],
     domain: 'Analog',
@@ -110,8 +134,12 @@ export const projects: Project[] = [
     id: 'pipelined-cpu',
     title: 'Pipelined CPU',
     brief: 'A 5-stage pipelined LEGv8 CPU with forwarding, 2.7× faster than the non-pipelined design.',
-    summary:
-      'A 5-stage pipelined CPU built in SystemVerilog on ARM’s LEGv8 instruction set. Forwarding hardware resolves data hazards and improved CPI by 70%, and benchmark programs in LEGv8 assembly, simulated in ModelSim, confirmed a 2.7× speedup over the non-pipelined implementation.',
+    summary: 'A 5-stage pipelined CPU on ARM’s LEGv8 instruction set, written in SystemVerilog.',
+    writeup: {
+      what: 'A 5-stage pipelined CPU on ARM’s LEGv8 instruction set, written in SystemVerilog.',
+      how: 'Benchmark programs in LEGv8 assembly ran in ModelSim against a non-pipelined version, which the pipeline beat by 2.7×.',
+      problems: 'Data hazards between back-to-back instructions; forwarding hardware resolved them and cut CPI by 70%.',
+    },
     thumbnail: '/projects/pipelined-cpu.svg',
     images: [],
     domain: 'Digital',
@@ -123,8 +151,11 @@ export const projects: Project[] = [
     id: 'schottky-diode-fabrication',
     title: 'Schottky Diode Fabrication',
     brief: 'Semiconductor device fabrication from wafer to characterization',
-    summary:
-      'Fabricated Schottky diodes on 100 mm silicon wafers at the Washington Nanofabrication Facility through a full DELM (Deposition, Etch, Lithography, Metrology) flow: PECVD oxide, contact photolithography, ICP oxide etch, and Al/Cr evaporation with lift-off. Patterned features from 5 to 100 µm, tracked sheet resistance, oxide thickness, and etch depth at each step, and characterized the finished devices with I-V and capacitance measurements on a probe station.',
+    summary: 'Schottky diodes built on 100 mm silicon wafers at the Washington Nanofabrication Facility, from bare wafer to measurement.',
+    writeup: {
+      what: 'Schottky diodes built on 100 mm silicon wafers at the Washington Nanofabrication Facility, from bare wafer to measurement.',
+      how: 'PECVD oxide, contact lithography, ICP oxide etch, and Al/Cr evaporation with lift-off, with features from 5 to 100 µm. I tracked sheet resistance, oxide thickness and etch depth at each step, then measured I-V and capacitance on a probe station.',
+    },
     thumbnail: '/projects/schottky-diode-fabrication.jpg',
     images: [
       '/projects/schottky-diode-fabrication-diodeproject-processflow-1-page-0001.jpg',

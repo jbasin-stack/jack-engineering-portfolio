@@ -86,4 +86,12 @@ export const milestones: TimelineMilestone[] = [
     image: '/timeline/bandgap-vref.webp',
     imageAlt: 'Post-layout VREF versus temperature curve, varying 187 µV from −40 to 120 °C',
   },
+  {
+    date: 'Jan 2027',
+    title: 'Capstone: Optical Transceiver Tapeout',
+    description:
+      'Starting winter quarter: leading the CML buffer and transmitter block of a SerDes-based optical transceiver, with tapeout and testing by spring',
+    image: '/projects/cml-buffer.svg',
+    imageAlt: 'Schematic of a CML buffer: differential pair with resistor loads and a tail current source',
+  },
 ];
