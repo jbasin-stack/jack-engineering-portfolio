@@ -5,8 +5,9 @@ import { Navigation } from './components/layout/Navigation';
 import { WhoAmI } from './components/sections/WhoAmI';
 import { Expertise } from './components/sections/Expertise';
 import { Timeline } from './components/sections/Timeline';
-import { ProjectCarousel } from './components/projects/ProjectCarousel';
+import { ProjectGrid } from './components/projects/ProjectGrid';
 import { PapersSection } from './components/papers/PapersSection';
+import { OffTheClock } from './components/sections/OffTheClock';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 
@@ -70,8 +71,9 @@ function App() {
           <Expertise />
           <Timeline />
 
-          <ProjectCarousel />
+          <ProjectGrid />
           <PapersSection />
+          <OffTheClock />
         </main>
         <footer>
           <Contact />

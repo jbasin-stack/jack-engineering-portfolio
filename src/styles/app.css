@@ -304,25 +304,133 @@
   color: var(--color-ink);
 }
 
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  color: var(--color-accent);
+/* ---------- Domain layer swatch ---------- */
+.layer-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--layer);
+  background: repeating-linear-gradient(135deg, var(--layer) 0 1.5px, transparent 1.5px 4px);
 }
 
-.section-heading.items-center .section-eyebrow::before,
-.section-eyebrow::after {
-  content: '';
-  width: 2.5rem;
-  height: 1px;
-  background: oklch(0.55 0.15 250 / 0.4);
+/* ---------- Expertise matrix ---------- */
+.expertise-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--color-border);
+  border-block: 1px solid var(--color-border);
 }
+@media (min-width: 640px) {
+  .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .expertise-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.expertise-col {
+  position: relative;
+  background: var(--color-cleanroom);
+  padding: 1.75rem 1.5rem 2rem;
+}
+.expertise-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: repeating-linear-gradient(135deg, var(--layer) 0 1.5px, transparent 1.5px 4px);
+  border-bottom: 1.5px solid var(--layer);
+}
+
+/* ---------- Off the clock: film contact sheet ---------- */
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px 10px;
+  background: oklch(0.2 0.02 60);
+  border-radius: 2px;
+  background-image:
+    radial-gradient(circle at 50% 50%, oklch(0.93 0.01 80) 2.2px, transparent 2.6px),
+    radial-gradient(circle at 50% 50%, oklch(0.93 0.01 80) 2.2px, transparent 2.6px);
+  background-size: 14px 10px, 14px 10px;
+  background-position: 0 2px, 0 calc(100% - 2px);
+  background-repeat: repeat-x;
+}
+@media (min-width: 768px) {
+  .contact-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.contact-sheet img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* ---------- Projects: dies on a reticle ---------- */
+.reticle {
+  --lane: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lane);
+  padding: calc(var(--lane) / 2) 0;
+}
+@media (min-width: 640px) {
+  .reticle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .reticle { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.die {
+  position: relative;
+  display: flex;
+}
+
+.die-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 200ms ease-out;
+}
+.die-body:hover {
+  border-color: var(--layer);
+}
+.die-body:focus-visible {
+  outline: 2px solid var(--layer);
+  outline-offset: 3px;
+}
+
+.die-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-silicon-50);
+}
+
+/* Alignment crosses sit in the scribe lanes at every die corner */
+.die-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  pointer-events: none;
+}
+.die-mark::before,
+.die-mark::after {
+  content: '';
+  position: absolute;
+  background: var(--color-silicon-400);
+}
+.die-mark::before { left: 0; right: 0; top: 5px; height: 1px; }
+.die-mark::after { top: 0; bottom: 0; left: 5px; width: 1px; }
+.die-mark-tl { top: calc(var(--lane) / -2); left: calc(var(--lane) / -2); }
+.die-mark-tr { top: calc(var(--lane) / -2); left: calc(100% + var(--lane) / 2); }
+.die-mark-bl { top: calc(100% + var(--lane) / 2); left: calc(var(--lane) / -2); }
+.die-mark-br { top: calc(100% + var(--lane) / 2); left: calc(100% + var(--lane) / 2); }
 
 /* Display face for headings, name, and timeline years */
 h1, h2, h3 {

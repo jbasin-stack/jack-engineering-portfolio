@@ -1,36 +1,37 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Expertise } from '../Expertise';
+import { skillGroups } from '../../../data/skills';
 
-// Mock IntersectionObserver for Motion whileInView support in jsdom
 beforeAll(() => {
-  globalThis.IntersectionObserver = class IntersectionObserver {
-    constructor(private cb: IntersectionObserverCallback) {}
-    observe() { /* noop */ }
-    unobserve() { /* noop */ }
-    disconnect() { /* noop */ }
+  globalThis.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() { return []; }
     readonly root = null;
     readonly rootMargin = '';
     readonly thresholds = [] as number[];
-    takeRecords() { return []; }
-  } as unknown as typeof globalThis.IntersectionObserver;
+  } as unknown as typeof IntersectionObserver;
 });
 
 describe('Expertise section', () => {
-  it('renders all domain tabs', () => {
-    // SKTL-01: All 4 domain tabs are rendered
+  it('shows all four domains at once', () => {
     render(<Expertise />);
-    expect(screen.getByRole('tab', { name: /fabrication/i })).toBeDefined();
-    expect(screen.getByRole('tab', { name: /rf & test/i })).toBeDefined();
-    expect(screen.getByRole('tab', { name: /analog/i })).toBeDefined();
-    expect(screen.getByRole('tab', { name: /digital/i })).toBeDefined();
+    for (const name of [/fabrication/i, /rf & test/i, /analog/i, /digital/i]) {
+      expect(screen.getByRole('heading', { name })).toBeDefined();
+    }
   });
 
-  it('has glassmorphic panel classes', () => {
-    // SKTL-03: Tab panel uses glassmorphic styling
+  it('lists every skill without any interaction', () => {
     render(<Expertise />);
-    const panel = screen.getByRole('tabpanel');
-    expect(panel.className).toMatch(/backdrop-blur/);
-    expect(panel.className).toMatch(/border/);
+    for (const group of skillGroups) {
+      for (const skill of group.skills) expect(screen.getByText(skill)).toBeDefined();
+    }
+  });
+
+  it('renders section heading', () => {
+    render(<Expertise />);
+    expect(screen.getByRole('heading', { name: /expertise/i, level: 2 })).toBeDefined();
   });
 });

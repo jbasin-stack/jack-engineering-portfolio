@@ -34,7 +34,7 @@ export function HeroContent() {
     >
       {/* Tier 1: Name -- largest, uppercase with wide tracking */}
       <motion.h1
-        className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase tracking-architectural text-ink"
+        className="font-heading text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink"
         variants={childVariants}
       >
         {heroData.name}
@@ -42,7 +42,7 @@ export function HeroContent() {
 
       {/* Tier 2: Subtitle -- medium */}
       <motion.p
-        className="mt-4 text-[clamp(1rem,2vw,1.5rem)] text-silicon-800"
+        className="mt-6 text-[clamp(1.125rem,2.2vw,1.5rem)] font-medium text-ink"
         variants={childVariants}
       >
         {heroData.subtitle}
@@ -50,7 +50,7 @@ export function HeroContent() {
 
       {/* Tier 3: Narrative -- smaller, lighter weight */}
       <motion.p
-        className="mt-3 text-[clamp(0.875rem,1.5vw,1.125rem)] text-silicon-800"
+        className="mx-auto mt-3 max-w-[38rem] text-[clamp(1rem,1.4vw,1.125rem)] leading-relaxed text-silicon-800"
         variants={childVariants}
       >
         {heroData.narrative}

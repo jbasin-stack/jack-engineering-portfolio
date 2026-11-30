@@ -1,9 +1,9 @@
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { skillGroups } from '../../data/skills';
 import { toolingGroups } from '../../data/tooling';
-import { sectionVariants, fadeUpVariant, easing } from '../../styles/motion';
-import { AnimatedTabs } from '../ui/AnimatedTabs';
+import { sectionVariants, fadeUpVariant } from '../../styles/motion';
+import { layerFor, layers } from '../../lib/layers';
+import { LayerSwatch } from '../ui/LayerSwatch';
 
 // EDA tools that belong under a tab other than Analog; everything else in
 // 'EDA Tools' falls through to Analog
@@ -48,51 +48,11 @@ const domainMapping = [
   },
 ] as const;
 
-// Derive union type from the domain mapping ids
-type DomainTabId = (typeof domainMapping)[number]['id'];
-
-// Derive tab list from mapping (data-driven default: first domain)
-const tabs = domainMapping.map(({ id, label }) => ({ id, label }));
-
-// Direction-aware slide variants for tab content transitions
-// direction: +1 (forward/right) or -1 (backward/left)
-// Uses subtle 40px offset with light blur for a buttery smooth feel
-const slideVariants = {
-  initial: (direction: number) => ({
-    x: direction * 40,
-    opacity: 0,
-    filter: 'blur(4px)',
-  }),
-  animate: {
-    x: 0,
-    opacity: 1,
-    filter: 'blur(0px)',
-  },
-  exit: (direction: number) => ({
-    x: direction * -40,
-    opacity: 0,
-    filter: 'blur(4px)',
-  }),
-};
-
-/** Merged Skills + Tooling section with 4 domain tabs */
+/**
+ * All four domains side by side, each column topped by its layout-layer
+ * colour so it matches the project dies. Nothing hides behind tabs.
+ */
 export function Expertise() {
-  const [activeTab, setActiveTab] = useState<DomainTabId>(domainMapping[0].id);
-  const directionRef = useRef(0);
-
-  // Compute slide direction based on tab index delta
-  function handleTabChange(newTabId: DomainTabId) {
-    const oldIndex = tabs.findIndex((t) => t.id === activeTab);
-    const newIndex = tabs.findIndex((t) => t.id === newTabId);
-    directionRef.current = newIndex > oldIndex ? 1 : -1;
-    setActiveTab(newTabId);
-  }
-
-  const activeDomain = domainMapping.find((d) => d.id === activeTab)!;
-  const skills =
-    skillGroups.find((g) => g.domain === activeDomain.skillDomain)?.skills ?? [];
-  const tools = activeDomain.getTools();
-
   return (
     <section className="px-6 py-24">
       <motion.div
@@ -105,68 +65,48 @@ export function Expertise() {
         viewport={{ once: true, amount: 0.15 }}
       >
         <div className="mx-auto max-w-5xl">
-          <motion.h2
-            className="section-heading"
-            variants={fadeUpVariant}
-          >
-            <span aria-hidden="true" className="section-eyebrow">02</span>
+          <motion.h2 className="section-heading" variants={fadeUpVariant}>
             Expertise
           </motion.h2>
 
-          {/* Tab bar */}
-          <motion.div className="mt-8" variants={fadeUpVariant}>
-            <AnimatedTabs
-              tabs={tabs}
-              activeTab={activeTab}
-              onChange={(id) => handleTabChange(id as DomainTabId)}
-            />
-          </motion.div>
-
-          {/* Tab content panels */}
-          <AnimatePresence mode="wait" custom={directionRef.current}>
-            <motion.div
-              key={activeTab}
-              custom={directionRef.current}
-              role="tabpanel"
-              id={`panel-${activeTab}`}
-              variants={slideVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              transition={{ duration: 0.3, ease: easing.inOut }}
-              className="mt-6 min-h-[200px] rounded-xl backdrop-blur-md bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 p-6"
-            >
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                {/* Skills column */}
-                <div>
-                  <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink">
-                    Skills
+          <motion.div
+            className="expertise-grid mt-12"
+            variants={fadeUpVariant}
+          >
+            {domainMapping.map((domain) => {
+              const layer = layerFor(domain.skillDomain);
+              const skills = skillGroups.find((g) => g.domain === domain.skillDomain)?.skills ?? [];
+              const tools = domain.getTools();
+              return (
+                <div
+                  key={domain.id}
+                  className="expertise-col"
+                  style={{ ['--layer' as string]: layers[layer].color }}
+                >
+                  <span aria-hidden="true" className="expertise-bar" />
+                  <h3 className="flex items-center gap-2 font-heading text-lg font-semibold text-ink">
+                    <LayerSwatch layer={layer} />
+                    {domain.label}
                   </h3>
-                  <ul className="space-y-2">
+                  <ul className="mt-4 space-y-2 text-[0.9375rem] leading-snug text-ink">
                     {skills.map((skill) => (
-                      <li key={skill} className="text-silicon-600">
-                        {skill}
-                      </li>
+                      <li key={skill}>{skill}</li>
                     ))}
                   </ul>
+                  {tools.length > 0 && (
+                    <>
+                      <p className="mt-6 text-sm font-medium text-silicon-600">Tools</p>
+                      <ul className="mt-2 space-y-1.5 text-sm leading-snug text-silicon-600">
+                        {tools.map((tool) => (
+                          <li key={tool}>{tool}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </div>
-
-                {/* Tools & Equipment column */}
-                <div>
-                  <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink">
-                    Tools & Equipment
-                  </h3>
-                  <ul className="space-y-2">
-                    {tools.map((tool) => (
-                      <li key={tool} className="text-silicon-600">
-                        {tool}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              );
+            })}
+          </motion.div>
         </div>
       </motion.div>
     </section>

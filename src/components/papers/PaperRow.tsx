@@ -10,15 +10,13 @@ interface PaperRowProps {
 export function PaperRow({ paper, onView }: PaperRowProps) {
   return (
     <motion.div
-      className="flex items-baseline justify-between py-4"
+      className="flex items-start justify-between gap-6 py-5"
       variants={fadeUpVariant}
     >
       {/* Title and descriptor */}
       <div className="min-w-0 pr-4">
-        <span className="font-semibold text-ink">{paper.title}</span>
-        <span className="ml-2 text-sm text-silicon-600">
-          {paper.descriptor}
-        </span>
+        <span className="block font-heading font-semibold leading-snug text-ink">{paper.title}</span>
+        <span className="mt-1 block text-sm text-silicon-600">{paper.descriptor}</span>
       </div>
 
       {/* View action */}

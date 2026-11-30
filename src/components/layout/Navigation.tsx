@@ -9,7 +9,7 @@ import { NavDropdown } from './NavDropdown';
 import { MobileMenu } from './MobileMenu';
 
 // All section IDs for scroll-spy tracking
-const sectionIds = ['about', 'expertise', 'timeline', 'projects', 'papers', 'contact'];
+const sectionIds = ['about', 'expertise', 'timeline', 'projects', 'papers', 'off-the-clock', 'contact'];
 
 export function Navigation() {
   const spySection = useActiveSection(sectionIds);
@@ -46,7 +46,7 @@ export function Navigation() {
           <button
             onClick={handleLogoClick}
             aria-label="Back to top"
-            className="font-heading text-sm font-semibold tracking-architectural text-ink transition-colors hover:text-accent"
+            className="font-heading text-base font-semibold tracking-tight text-ink transition-colors hover:text-accent"
           >
             JB
           </button>

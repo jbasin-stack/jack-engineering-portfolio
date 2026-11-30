@@ -219,9 +219,6 @@ export function Timeline() {
           whileInView="visible"
           viewport={{ once: true }}
         >
-          <span aria-hidden="true" className="section-eyebrow">
-            03
-          </span>
           Timeline
         </motion.h2>
 
@@ -394,7 +391,7 @@ function TimelineCard({
             className="mb-5 aspect-[16/10] w-full rounded-lg object-cover ring-1 ring-border"
           />
         )}
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-accent">
+        <p className="font-mono text-sm text-accent">
           {milestone.date}
         </p>
         <h3 className="mt-2 text-lg font-semibold leading-snug text-ink md:text-xl">{milestone.title}</h3>

@@ -26,7 +26,6 @@ export function PapersSection() {
           className="section-heading"
           variants={fadeUpVariant}
         >
-          <span aria-hidden="true" className="section-eyebrow">05</span>
           Papers
         </motion.h2>
 

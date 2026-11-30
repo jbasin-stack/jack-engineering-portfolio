@@ -13,6 +13,10 @@ export const navItems: NavItem[] = [
         label: 'Timeline',
         href: '#timeline',
       },
+      {
+        label: 'Off the clock',
+        href: '#off-the-clock',
+      },
     ],
   },
   {
