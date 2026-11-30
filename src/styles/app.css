@@ -304,12 +304,30 @@
   color: var(--color-ink);
 }
 
-/* ---------- Domain layer swatch ---------- */
+/* ---------- Domain layers: colour + fill pattern ---------- */
+.layer-fill { --stroke: 1.5px; }
+.layer-fill[data-pattern='diagonal'] {
+  background: repeating-linear-gradient(135deg, var(--layer) 0 var(--stroke), transparent var(--stroke) 4px);
+}
+.layer-fill[data-pattern='diagonal-reverse'] {
+  background: repeating-linear-gradient(45deg, var(--layer) 0 var(--stroke), transparent var(--stroke) 4px);
+}
+.layer-fill[data-pattern='vertical'] {
+  background: repeating-linear-gradient(90deg, var(--layer) 0 var(--stroke), transparent var(--stroke) 4px);
+}
+.layer-fill[data-pattern='cross'] {
+  background:
+    repeating-linear-gradient(45deg, var(--layer) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(135deg, var(--layer) 0 1px, transparent 1px 4px);
+}
+.layer-fill[data-pattern='dots'] {
+  background: radial-gradient(circle, var(--layer) 1px, transparent 1.3px) 0 0 / 4px 4px;
+}
+
 .layer-swatch {
   width: 0.75rem;
   height: 0.75rem;
   border: 1.5px solid var(--layer);
-  background: repeating-linear-gradient(135deg, var(--layer) 0 1.5px, transparent 1.5px 4px);
 }
 
 /* ---------- Expertise matrix ---------- */
@@ -329,14 +347,24 @@
 .expertise-col {
   position: relative;
   background: var(--color-cleanroom);
-  padding: 1.75rem 1.5rem 2rem;
+  padding: 2rem 1.5rem 2rem;
 }
 .expertise-bar {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 4px;
-  background: repeating-linear-gradient(135deg, var(--layer) 0 1.5px, transparent 1.5px 4px);
+  height: 6px;
   border-bottom: 1.5px solid var(--layer);
+}
+.expertise-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--layer);
+  border: 1px solid color-mix(in oklch, var(--layer) 35%, transparent);
+  border-radius: 6px;
+  background: color-mix(in oklch, var(--layer) 7%, var(--color-card));
 }
 
 /* ---------- Off the clock: film contact sheet ---------- */

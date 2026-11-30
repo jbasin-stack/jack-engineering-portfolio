@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { projects } from '../../data/projects';
 import type { Project } from '../../types/data';
 import { fadeUpVariant, sectionVariants } from '../../styles/motion';
-import { layerFor, layers } from '../../lib/layers';
+import { layerFor, layers, layerStyle } from '../../lib/layers';
 import { LayerSwatch } from '../ui/LayerSwatch';
 import { ProjectDetail } from './ProjectDetail';
 
@@ -46,7 +46,7 @@ export function ProjectGrid() {
                   type="button"
                   onClick={() => setDetailProject(project)}
                   className="die-body group"
-                  style={{ ['--layer' as string]: layers[layer].color }}
+                  style={layerStyle(layer)}
                 >
                   <span className="die-image">
                     <img

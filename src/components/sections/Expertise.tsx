@@ -2,8 +2,8 @@ import { motion } from 'motion/react';
 import { skillGroups } from '../../data/skills';
 import { toolingGroups } from '../../data/tooling';
 import { sectionVariants, fadeUpVariant } from '../../styles/motion';
-import { layerFor, layers } from '../../lib/layers';
-import { LayerSwatch } from '../ui/LayerSwatch';
+import { layerFor, layers, layerStyle } from '../../lib/layers';
+import { DomainIcon } from '../ui/DomainIcon';
 
 // EDA tools that belong under a tab other than Analog; everything else in
 // 'EDA Tools' falls through to Analog
@@ -81,13 +81,13 @@ export function Expertise() {
                 <div
                   key={domain.id}
                   className="expertise-col"
-                  style={{ ['--layer' as string]: layers[layer].color }}
+                  style={layerStyle(layer)}
                 >
-                  <span aria-hidden="true" className="expertise-bar" />
-                  <h3 className="flex items-center gap-2 font-heading text-lg font-semibold text-ink">
-                    <LayerSwatch layer={layer} />
-                    {domain.label}
-                  </h3>
+                  <span aria-hidden="true" className="expertise-bar layer-fill" data-pattern={layers[layer].pattern} />
+                  <span className="expertise-icon">
+                    <DomainIcon layer={layer} />
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-semibold text-ink">{domain.label}</h3>
                   <ul className="mt-4 space-y-2 text-[0.9375rem] leading-snug text-ink">
                     {skills.map((skill) => (
                       <li key={skill}>{skill}</li>
