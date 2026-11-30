@@ -7,14 +7,14 @@ describe('navigation data', () => {
     expect(navItems).toHaveLength(4);
   });
 
-  it('has Background as the first item with 2 children', () => {
+  it('has Background as the first item with 3 children', () => {
     const background = navItems[0];
     expect(background.label).toBe('Background');
     expect(background.children).toBeDefined();
-    expect(background.children).toHaveLength(2);
+    expect(background.children).toHaveLength(3);
   });
 
-  it('Background children are Expertise and Timeline', () => {
+  it('Background children start with Expertise and Timeline', () => {
     const children = navItems[0].children!;
     expect(children[0].label).toBe('Expertise');
     expect(children[0].href).toBe('#expertise');

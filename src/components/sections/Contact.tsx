@@ -28,10 +28,10 @@ export function Contact() {
         <div className="mx-auto max-w-5xl text-center">
           {/* Section heading */}
           <motion.h2
-            className="text-2xl font-bold text-ink"
+            className="section-heading items-center"
             variants={fadeUpVariant}
           >
-            Say Hello
+            Say hello
           </motion.h2>
 
           {/* Tagline */}
@@ -55,10 +55,14 @@ export function Contact() {
                   href={link.href}
                   {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   {...('download' in link && link.download ? { download: true } : {})}
-                  className="inline-flex items-center gap-2 text-silicon-400 transition-colors duration-300 hover:text-accent"
+                  className={
+                    link.label === 'Email'
+                      ? 'inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-medium text-cleanroom transition-colors duration-300 hover:bg-accent'
+                      : 'inline-flex items-center gap-2 text-silicon-600 transition-colors duration-300 hover:text-accent'
+                  }
                 >
-                  <Icon size={18} strokeWidth={1.5} />
-                  {link.label}
+                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+                  {link.label === 'Email' ? contactData.email : link.label}
                 </a>
               );
             })}

@@ -18,7 +18,7 @@ export function WhoAmI() {
         viewport={{ once: true, amount: 0.3 }}
       >
         <div className="mx-auto max-w-5xl">
-          <div className="flex flex-col items-start gap-12 md:flex-row md:items-center">
+          <div className="flex flex-col items-start gap-12 md:flex-row">
             {/* Portrait photo */}
             <motion.div
               className="shrink-0"
@@ -42,10 +42,10 @@ export function WhoAmI() {
             {/* Bio text */}
             <div>
               <motion.h2
-                className="text-2xl font-bold text-ink"
+                className="section-heading"
                 variants={fadeUpVariant}
               >
-                Who I Am
+                Who I am
               </motion.h2>
 
               <motion.p

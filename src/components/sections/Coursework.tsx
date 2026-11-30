@@ -27,7 +27,7 @@ export function Coursework() {
               <p className="text-lg font-medium text-ink">
                 {course.code} &middot; {course.name}
               </p>
-              <p className="mt-1 text-sm text-silicon-400">
+              <p className="mt-1 text-sm text-silicon-600">
                 {course.descriptor}
               </p>
             </motion.div>

@@ -57,6 +57,7 @@ export const timelineMilestoneSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
   image: z.string().optional(),
+  imageAlt: z.string().optional(),
 });
 
 export const courseSchema = z.object({
@@ -79,6 +80,16 @@ export const projectSchema = z.object({
   summary: z.string().min(1),
   thumbnail: z.string().min(1),
   images: z.array(z.string()),
+  status: z.string().optional(),
+  writeup: z
+    .object({
+      what: z.string().min(1),
+      why: z.string().optional(),
+      how: z.string().optional(),
+      problems: z.string().optional(),
+      learned: z.string().optional(),
+    })
+    .optional(),
   domain: z.string().min(1),
   techStack: z.array(z.string()),
   links: z.array(projectLinkSchema),

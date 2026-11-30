@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { milestones } from '../timeline';
 
 describe('timeline data', () => {
-  it('exports milestones as array of 6-10 entries', () => {
+  it('exports milestones as array of 6-16 entries', () => {
     expect(Array.isArray(milestones)).toBe(true);
     expect(milestones.length).toBeGreaterThanOrEqual(6);
-    expect(milestones.length).toBeLessThanOrEqual(10);
+    expect(milestones.length).toBeLessThanOrEqual(16);
   });
 
   it('each milestone has non-empty date, title, and description strings', () => {

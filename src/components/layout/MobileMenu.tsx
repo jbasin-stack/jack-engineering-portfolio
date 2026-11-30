@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useLenis } from 'lenis/react';
+import { useScrollLock } from '../../hooks/useScrollLock';
 import { X } from 'lucide-react';
 import { navItems } from '../../data/navigation';
 import { easing } from '../../styles/motion';
@@ -12,16 +11,7 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
-  const lenis = useLenis();
-
-  // Lock background scroll when overlay is open (Lenis stop/start)
-  useEffect(() => {
-    if (isOpen) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
-    }
-  }, [isOpen, lenis]);
+  useScrollLock(isOpen);
 
   // Navigate to section and close the menu
   function handleItemClick(href: string) {
@@ -48,7 +38,7 @@ export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
               <span className="text-sm font-semibold tracking-architectural text-ink">
                 JB
               </span>
-              <button onClick={onClose} className="text-ink">
+              <button onClick={onClose} aria-label="Close menu" className="text-ink">
                 <X size={24} strokeWidth={1.5} />
               </button>
             </div>
@@ -60,7 +50,7 @@ export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
                   // Parent with sub-items: non-interactive heading + indented children
                   const parentBlock = (
                     <div key={item.href}>
-                      <span className="text-sm font-medium uppercase tracking-architectural text-silicon-400">
+                      <span className="text-sm font-medium uppercase tracking-architectural text-silicon-600">
                         {item.label}
                       </span>
                       <div className="ml-4 mt-2 flex flex-col gap-3">
@@ -102,6 +92,14 @@ export function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
                   </motion.button>
                 );
               })}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-base font-medium text-cleanroom"
+              >
+                Resume
+              </a>
             </div>
           </div>
         </motion.div>

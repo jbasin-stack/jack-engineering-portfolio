@@ -23,7 +23,7 @@ export function PapersSection() {
     >
       <div className="mx-auto max-w-5xl">
         <motion.h2
-          className="text-2xl font-bold text-ink"
+          className="section-heading"
           variants={fadeUpVariant}
         >
           Papers

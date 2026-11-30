@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useLenis } from 'lenis/react';
+import { useScrollLock } from '../../hooks/useScrollLock';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import type { Project } from '../../types/data';
 import {
@@ -17,6 +16,14 @@ import {
   DrawerDescription,
 } from '../ui/drawer';
 
+const WRITEUP_PARTS = [
+  ['what', 'What it is'],
+  ['why', 'Why'],
+  ['how', 'How I did it'],
+  ['problems', 'Problems I hit'],
+  ['learned', 'What I learned'],
+] as const;
+
 interface ProjectDetailProps {
   project: Project | null;
   open: boolean;
@@ -26,19 +33,7 @@ interface ProjectDetailProps {
 /** Full project detail rendered inside Dialog (desktop) or Drawer (mobile). */
 export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProps) {
   const isMobile = useIsMobile();
-  const lenis = useLenis();
-
-  // Lock Lenis scroll when dialog/drawer is open (same pattern as MobileMenu)
-  useEffect(() => {
-    if (open) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
-    }
-    return () => {
-      lenis?.start();
-    };
-  }, [open, lenis]);
+  useScrollLock(open);
 
   if (!project) return null;
 
@@ -63,15 +58,31 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
         ))}
       </div>
 
-      {/* Content column — sticky on desktop so it stays pinned while scrolling through images */}
+      {/* Content column, sticky on desktop so it stays pinned while scrolling through images */}
       <div className="flex flex-col gap-4 md:sticky md:top-6 md:self-start">
         {/* Domain pill */}
         <span className="inline-block w-fit rounded-full bg-silicon-50 px-3 py-1 text-xs font-medium text-silicon-600">
           {project.domain}
         </span>
 
-        {/* Summary */}
-        <p className="text-silicon-600 leading-relaxed">{project.summary}</p>
+        {project.status && (
+          <p className="status-badge self-start">{project.status}</p>
+        )}
+
+        {project.writeup ? (
+          <dl className="flex flex-col gap-4">
+            {WRITEUP_PARTS.map(([key, label]) =>
+              project.writeup?.[key] ? (
+                <div key={key}>
+                  <dt className="font-heading text-sm font-semibold text-ink">{label}</dt>
+                  <dd className="mt-1 leading-relaxed text-silicon-600">{project.writeup[key]}</dd>
+                </div>
+              ) : null,
+            )}
+          </dl>
+        ) : (
+          <p className="text-silicon-600 leading-relaxed">{project.summary}</p>
+        )}
 
         {/* Tech stack tags */}
         <div className="flex flex-wrap gap-2">
@@ -109,7 +120,7 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="max-h-[95vh] overflow-y-auto p-0" data-lenis-prevent>
+        <DrawerContent className="max-h-[95vh] overflow-y-auto p-0">
           <DrawerHeader className="p-6 pb-0">
             <DrawerTitle className="text-xl font-bold text-ink">
               {project.title}
@@ -126,7 +137,7 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto sm:max-w-4xl" data-lenis-prevent>
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-ink">
             {project.title}

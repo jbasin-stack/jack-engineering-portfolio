@@ -19,7 +19,7 @@ export function ScrollIndicator() {
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <ChevronDown size={24} strokeWidth={1.5} className="text-silicon-400" />
+            <ChevronDown size={24} strokeWidth={1.5} className="text-silicon-600" />
           </motion.div>
         </motion.div>
       )}
