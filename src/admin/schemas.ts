@@ -80,6 +80,7 @@ export const projectSchema = z.object({
   summary: z.string().min(1),
   thumbnail: z.string().min(1),
   images: z.array(z.string()),
+  status: z.string().optional(),
   domain: z.string().min(1),
   techStack: z.array(z.string()),
   links: z.array(projectLinkSchema),

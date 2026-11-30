@@ -45,7 +45,7 @@ export function WhoAmI() {
                 className="section-heading"
                 variants={fadeUpVariant}
               >
-                Who I Am
+                Who I am
               </motion.h2>
 
               <motion.p

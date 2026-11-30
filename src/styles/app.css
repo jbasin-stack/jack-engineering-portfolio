@@ -17,7 +17,7 @@
   --color-silicon-600: oklch(0.50 0.035 250);
   --color-silicon-800: oklch(0.30 0.030 250);
   --color-ink: oklch(0.15 0.020 250);
-  --color-accent: oklch(0.55 0.15 250);
+  --color-accent: oklch(0.53 0.15 250);
 
   /* UW accent scale (unchanged in light mode) */
   --color-uw-purple: oklch(0.385 0.136 295);
@@ -26,6 +26,13 @@
   --color-uw-purple-faint: oklch(0.917 0.029 306);
   --color-uw-gold: oklch(0.567 0.060 89);
 
+
+  /* Domain layer colours (dark mode overrides below) */
+  --layer-fab: oklch(0.54 0.09 205);
+  --layer-rf: oklch(0.58 0.075 85);
+  --layer-analog: oklch(0.55 0.15 250);
+  --layer-mixed: oklch(0.52 0.13 298);
+  --layer-digital: oklch(0.45 0.13 272);
 
   /* Timeline path */
   --color-tl-track: oklch(0.55 0.15 250 / 0.2);
@@ -146,6 +153,16 @@
 }
 
 .dark {
+  /* Lighter accent and layer colours so text and marks keep AA contrast on dark */
+  --color-accent: oklch(0.75 0.12 245);
+  --layer-fab: oklch(0.76 0.09 205);
+  --layer-rf: oklch(0.8 0.09 85);
+  --layer-analog: oklch(0.75 0.12 250);
+  --layer-mixed: oklch(0.76 0.11 298);
+  --layer-digital: oklch(0.74 0.1 272);
+  --color-tl-glow: oklch(0.7 0.17 248);
+  --color-tl-track: oklch(0.7 0.12 248 / 0.25);
+  --color-tl-leader: oklch(0.75 0.12 245 / 0.5);
   color-scheme: dark;
 
   /* Core semantic tokens */
@@ -190,7 +207,7 @@
   --color-silicon-100: oklch(0.25 0.022 250);
   --color-silicon-200: oklch(0.30 0.025 250);
   --color-silicon-400: oklch(0.45 0.030 250);
-  --color-silicon-600: oklch(0.60 0.030 250);
+  --color-silicon-600: oklch(0.66 0.030 250);
   --color-silicon-800: oklch(0.80 0.025 250);
 
   /* UW purple -- slightly brighter in dark mode for contrast */
@@ -390,6 +407,25 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+}
+
+/* ---------- Status badge (work underway) ---------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px dashed var(--color-accent);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /* ---------- Projects: dies on a reticle ---------- */

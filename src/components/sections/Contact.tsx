@@ -31,7 +31,7 @@ export function Contact() {
             className="section-heading items-center"
             variants={fadeUpVariant}
           >
-            Say Hello
+            Say hello
           </motion.h2>
 
           {/* Tagline */}

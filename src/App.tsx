@@ -69,9 +69,8 @@ function App() {
           <Hero />
           <WhoAmI />
           <Expertise />
-          <Timeline />
-
           <ProjectGrid />
+          <Timeline />
           <PapersSection />
           <OffTheClock />
         </main>

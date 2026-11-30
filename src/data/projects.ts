@@ -22,12 +22,27 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'optical-transceiver-capstone',
+    title: 'Optical Transceiver Tapeout',
+    brief:
+      'Capstone: leading the CML buffer and transmitter block of a SerDes-based optical transceiver that our team will tape out and test.',
+    summary:
+      'UW ECE Integrated Systems capstone, running through winter and spring quarters of 2027. A four-person team is designing the electronic side of an optical transceiver built around a SerDes link, then taping it out and validating the silicon. I lead the transmitter block, including its current-mode logic (CML) buffer.',
+    thumbnail: '/projects/cml-buffer.svg',
+    images: [],
+    domain: 'Analog',
+    techStack: ['Cadence Virtuoso', 'Spectre', 'SerDes', 'CML', 'Tapeout'],
+    links: [],
+    featured: true,
+    status: 'In progress, winter and spring 2027',
+  },
+  {
     id: 'anc-interference-cancellation',
     title: 'Real-Time Adaptive Audio Interference Cancellation',
     brief:
       'Closed-loop system that hunts down an interference tone and retunes an analog notch filter onto it.',
     summary:
-      'UW ECE Departmental Honors project (advised by Prof. H. Naghavi). A laptop plays music contaminated by a single interference tone; a Tektronix TDS2004B captures the waveform and computes its FFT; a Python detector windows the spectrum, finds the peak within 2-20 kHz, and requires it to persist across five consecutive frames before acting. The confirmed frequency is sent over serial to an Arduino Nano, which inverts f₀ = 1/(2πRC) to solve for the tap code D and drives an MCP4251 dual digital potentiometer over SPI. Those two wipers are the integrator resistors of a Tow–Thomas biquad built from four OP484 op-amps on ±5 V rails, so the notch center slides onto the interferer while the 10 kΩ feedback resistor and 10 nF capacitors hold bandwidth fixed at 1.59 kHz. Measured attenuation was −10 to −30 dB with Q ranging from 1.26 at 2 kHz to 12.6 at 20 kHz. Because the digipot only offers 256 taps, the notch sometimes lands up to ~1 kHz off target — a quantization limit the accompanying interactive explainer reproduces rather than hides.',
+      'UW ECE Departmental Honors project (advised by Prof. H. Naghavi). A laptop plays music contaminated by a single interference tone; a Tektronix TDS2004B captures the waveform and computes its FFT; a Python detector windows the spectrum, finds the peak within 2-20 kHz, and requires it to persist across five consecutive frames before acting. The confirmed frequency is sent over serial to an Arduino Nano, which inverts f₀ = 1/(2πRC) to solve for the tap code D and drives an MCP4251 dual digital potentiometer over SPI. Those two wipers are the integrator resistors of a Tow–Thomas biquad built from four OP484 op-amps on ±5 V rails, so the notch center slides onto the interferer while the 10 kΩ feedback resistor and 10 nF capacitors hold bandwidth fixed at 1.59 kHz. Measured attenuation was −10 to −30 dB with Q ranging from 1.26 at 2 kHz to 12.6 at 20 kHz. With only 256 taps on the digipot, the notch can land up to ~1 kHz off target, and the interactive explainer shows that quantization limit.',
     thumbnail: '/projects/anc-interference-cancellation.jpg',
     images: [
       '/projects/anc-interference-cancellation-spectrum.jpg',
@@ -61,7 +76,7 @@ export const projects: Project[] = [
     brief:
       'A 5.8 GHz array on FR-4, simulated, fabricated, and measured, then extended with stacked parasitic patches.',
     summary:
-      'UW EE 464/574 project. Four 5.8 GHz patches on a 1.6 mm FR-4 board are fed by a corporate network whose two quarter-wave transformers match every element to a single 50 Ω SMA port. The array was simulated in Ansys HFSS, laid out in Altium Designer, fabricated, and measured, exceeding every specification with 632 MHz of measured bandwidth and 9.18 dBi peak gain. A second version stacks a parasitic patch above each element, which doubled the measured bandwidth to 1.3 GHz and raised simulated peak gain to 11.1 dBi while keeping the array’s radiation pattern.',
+      'UW EE 464 project. Four 5.8 GHz patches on a 1.6 mm FR-4 board are fed by a corporate network whose two quarter-wave transformers match every element to a single 50 Ω SMA port. The array was simulated in Ansys HFSS, laid out in Altium Designer, fabricated, and measured, exceeding every specification with 632 MHz of measured bandwidth and 9.18 dBi peak gain. A second version stacks a parasitic patch above each element, which doubled the measured bandwidth to 1.3 GHz and raised simulated peak gain to 11.1 dBi while keeping the array’s radiation pattern.',
     thumbnail: '/projects/patch-antenna.webp',
     images: [
       '/projects/patch-antenna-layout.webp',

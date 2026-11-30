@@ -22,7 +22,7 @@ export function ProjectGrid() {
       id="projects"
       role="region"
       aria-label="Projects"
-      className="px-6 py-24"
+      className="overflow-x-clip px-6 py-24"
       variants={sectionVariants}
       initial="hidden"
       whileInView="visible"
@@ -60,9 +60,12 @@ export function ProjectGrid() {
                     />
                   </span>
                   <span className="flex flex-1 flex-col p-5">
-                    <span className="flex items-center gap-2 text-sm text-silicon-600">
-                      <LayerSwatch layer={layer} />
-                      {layers[layer].label}
+                    <span className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-silicon-600">
+                      <span className="flex items-center gap-2">
+                        <LayerSwatch layer={layer} />
+                        {layers[layer].label}
+                      </span>
+                      {project.status && <span className="status-badge">In progress</span>}
                     </span>
                     <span className="mt-3 font-heading text-lg font-semibold leading-snug text-ink">
                       {project.title}

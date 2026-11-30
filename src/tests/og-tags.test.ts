@@ -7,7 +7,7 @@ describe('OpenGraph and Twitter Card meta tags', () => {
 
   it('has og:title meta tag with correct value', () => {
     expect(html).toContain('og:title');
-    expect(html).toContain('Jack Basinski | ECE at UW');
+    expect(html).toContain('Jack Basinski | Analog design and semiconductor process');
   });
 
   it('has og:description meta tag', () => {

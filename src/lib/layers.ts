@@ -8,11 +8,11 @@ export type LayerKey = 'fab' | 'rf' | 'analog' | 'mixed' | 'digital';
 export type LayerPattern = 'dots' | 'vertical' | 'diagonal' | 'cross' | 'diagonal-reverse';
 
 export const layers: Record<LayerKey, { label: string; color: string; pattern: LayerPattern }> = {
-  fab: { label: 'Fabrication', color: 'oklch(0.54 0.09 205)', pattern: 'dots' },
-  rf: { label: 'RF', color: 'oklch(0.58 0.075 85)', pattern: 'vertical' },
-  analog: { label: 'Analog', color: 'oklch(0.55 0.15 250)', pattern: 'diagonal' },
-  mixed: { label: 'Mixed-signal', color: 'oklch(0.52 0.13 298)', pattern: 'cross' },
-  digital: { label: 'Digital', color: 'oklch(0.45 0.13 272)', pattern: 'diagonal-reverse' },
+  fab: { label: 'Fabrication', color: 'var(--layer-fab)', pattern: 'dots' },
+  rf: { label: 'RF', color: 'var(--layer-rf)', pattern: 'vertical' },
+  analog: { label: 'Analog', color: 'var(--layer-analog)', pattern: 'diagonal' },
+  mixed: { label: 'Mixed-signal', color: 'var(--layer-mixed)', pattern: 'cross' },
+  digital: { label: 'Digital', color: 'var(--layer-digital)', pattern: 'diagonal-reverse' },
 };
 
 /** Map a project or skill domain string onto a layer. */

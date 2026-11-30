@@ -22,8 +22,7 @@ export const milestones: TimelineMilestone[] = [
   {
     date: 'Dec 2024',
     title: 'Nanodevice Physics Lab',
-    description:
-      'Prepared and assembled chips for experiments and kept the lab’s equipment running',
+    description: 'Lab assistant preparing chips for experiments',
   },
   {
     date: 'May 2025',

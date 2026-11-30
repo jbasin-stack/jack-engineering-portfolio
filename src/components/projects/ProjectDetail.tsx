@@ -57,6 +57,10 @@ export function ProjectDetail({ project, open, onOpenChange }: ProjectDetailProp
           {project.domain}
         </span>
 
+        {project.status && (
+          <p className="status-badge self-start">{project.status}</p>
+        )}
+
         {/* Summary */}
         <p className="text-silicon-600 leading-relaxed">{project.summary}</p>
 
